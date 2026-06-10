@@ -1,0 +1,36 @@
+{
+  "hooks": [
+    {
+      "name": "validate-design-system-change",
+      "description": "Run design-system validation when tokens, Tailwind theme, component specs, or shadcn/ui files change.",
+      "events": ["post-edit", "post-tool-use"],
+      "paths": [
+        "tailwind.config.*",
+        "components/**",
+        "src/components/**",
+        "design-system/**"
+      ],
+      "command": "pnpm exec tsx .codex/hooks/validate-design-system-change.ts"
+    },
+    {
+      "name": "check-design-token-usage",
+      "description": "Block hardcoded colors, default Tailwind palettes, and direct px values in configured shadcn/ui components.",
+      "events": ["post-edit", "post-tool-use"],
+      "paths": [
+        "components/**",
+        "src/components/**"
+      ],
+      "command": "pnpm exec tsx .codex/hooks/check-design-token-usage.ts"
+    },
+    {
+      "name": "check-story-exists",
+      "description": "Warn when configured shadcn/ui component files do not have a Storybook story.",
+      "events": ["post-edit", "post-tool-use"],
+      "paths": [
+        "components/**",
+        "src/components/**"
+      ],
+      "command": "pnpm exec tsx .codex/hooks/check-story-exists.ts"
+    }
+  ]
+}

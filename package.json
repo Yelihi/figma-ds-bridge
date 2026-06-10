@@ -1,0 +1,23 @@
+{
+  "name": "convert-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "ds:normalize-tokens": "tsx .agents/skills/design-system-migration/scripts/normalize-figma-tokens.ts",
+    "ds:generate-tailwind": "tsx .agents/skills/design-system-migration/scripts/generate-tailwind-theme.ts",
+    "ds:extract-component-spec": "tsx .agents/skills/design-system-migration/scripts/extract-figma-component-spec.ts",
+    "ds:generate-cva": "tsx .agents/skills/design-system-migration/scripts/generate-cva-config.ts",
+    "ds:patch-component": "tsx .agents/skills/design-system-migration/scripts/patch-shadcn-component.ts",
+    "ds:check-figma-updates": "tsx .agents/skills/design-system-migration/scripts/check-figma-token-updates.ts",
+    "ds:check-component-updates": "tsx .agents/skills/design-system-migration/scripts/check-figma-component-updates.ts",
+    "ds:report": "tsx .agents/skills/design-system-migration/scripts/generate-design-system-report.ts",
+    "ds:validate": "tsx .agents/skills/design-system-migration/scripts/validate-design-system.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

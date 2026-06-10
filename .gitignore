@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Package manager caches
+.pnpm-store/
+.npm/
+.npmstore/
+.npm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# Build outputs
+.next/
+**/.next/
+dist/
+**/dist/
+build/
+**/build/
+out/
+**/out/
+
+# Storybook outputs
+storybook-static/
+**/storybook-static/
+
+# Test and coverage outputs
+coverage/
+**/coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Figma MCP raw dumps
+**/design-system/tokens/figma/variables.raw.json
+**/design-system/tokens/figma/variables.next.raw.json
+**/design-system/components/figma/*.raw.json
+!**/design-system/tokens/figma/variables.example.raw.json
+
+# OS/editor files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tool state
+.turbo/
+.vercel/

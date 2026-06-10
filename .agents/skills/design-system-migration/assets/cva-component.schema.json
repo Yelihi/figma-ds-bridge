@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codex.local/schemas/cva-component.schema.json",
+  "title": "Design System CVA Component Config",
+  "type": "object",
+  "required": ["component", "description", "figma", "base", "variants", "compoundVariants", "defaultVariants", "unmapped"],
+  "additionalProperties": false,
+  "properties": {
+    "component": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+    "description": { "type": "string" },
+    "figma": {
+      "type": "object",
+      "required": ["componentName"],
+      "additionalProperties": true,
+      "properties": {
+        "componentName": { "type": "string" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shadcn": {
+          "type": "string",
+          "description": "shadcn CLI component name to scaffold before patching, e.g. button, badge, card."
+        },
+        "cvaName": {
+          "type": "string",
+          "description": "Existing CVA variable name to patch when a component file contains multiple cva(...) declarations."
+        }
+      }
+    },
+    "base": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "compoundVariants": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "defaultVariants": {
+      "type": "object"
+    },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "children": {
+          "type": "string",
+          "description": "Optional default story children. Omit when the component should not receive children."
+        },
+        "renderKind": {
+          "type": "string",
+          "enum": ["children", "selfClosing"],
+          "description": "Controls whether generated story candidates render children or a self-closing component."
+        }
+      }
+    },
+    "unmapped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "reason"],
+        "additionalProperties": true,
+        "properties": {
+          "path": { "type": "string" },
+          "reason": { "type": "string" },
+          "value": {}
+        }
+      }
+    }
+  }
+}

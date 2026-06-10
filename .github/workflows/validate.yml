@@ -1,0 +1,65 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  validate:
+    name: Design system harness
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install harness dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check harness scripts
+        run: pnpm exec tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict .agents/skills/design-system-migration/scripts/*.ts .codex/hooks/*.ts
+
+      - name: Validate harness
+        run: pnpm ds:validate
+
+      - name: Install example dependencies
+        working-directory: example
+        run: pnpm install --frozen-lockfile
+
+      - name: Prepare example Figma fixture
+        working-directory: example
+        run: cp design-system/tokens/figma/variables.example.raw.json design-system/tokens/figma/variables.raw.json
+
+      - name: Generate example design system outputs
+        working-directory: example
+        run: |
+          pnpm ds:normalize-tokens
+          pnpm ds:generate-tailwind
+          pnpm ds:report
+          pnpm ds:validate
+
+      - name: Check generated example outputs are committed
+        working-directory: example
+        run: git diff --exit-code -- design-system/tokens/normalized/tokens.json design-system/generated/tailwind-theme.css design-system/reports
+
+      - name: Build example app
+        working-directory: example
+        run: pnpm build
+
+      - name: Build example Storybook
+        working-directory: example
+        run: pnpm build-storybook

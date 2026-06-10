@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@import "../design-system/generated/tailwind-theme.css";
+
+@theme {
+  --font-sans: var(--font-wanted-sans);
+  --color-background: var(--color-wanted-neutral-0);
+  --color-foreground: var(--color-wanted-neutral-900);
+  --color-card: var(--color-wanted-neutral-0);
+  --color-card-foreground: var(--color-wanted-neutral-900);
+  --color-primary: var(--color-wanted-blue-500);
+  --color-primary-foreground: var(--color-wanted-neutral-0);
+  --color-secondary: var(--color-wanted-neutral-100);
+  --color-secondary-foreground: var(--color-wanted-neutral-900);
+  --color-muted: var(--color-wanted-neutral-100);
+  --color-muted-foreground: var(--color-wanted-neutral-500);
+  --color-accent: var(--color-wanted-blue-50);
+  --color-accent-foreground: var(--color-wanted-blue-700);
+  --color-destructive: var(--color-wanted-danger-500);
+  --color-border: var(--color-wanted-neutral-200);
+  --color-input: var(--color-wanted-neutral-200);
+  --color-ring: var(--color-wanted-blue-500);
+  --radius-sm: var(--radius-wanted-sm);
+  --radius-md: var(--radius-wanted-md);
+  --radius-lg: var(--radius-wanted-lg);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}

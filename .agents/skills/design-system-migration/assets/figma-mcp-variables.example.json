@@ -1,0 +1,15 @@
+{
+  "source": {
+    "type": "figma-mcp",
+    "fileKey": "NEENKIwwkFs08gRssxGWFR",
+    "nodeId": "16222:137703"
+  },
+  "variables": {
+    "color/brand/500": "#3366ff",
+    "color/neutral/900": "#111111",
+    "spacing/4": "16px",
+    "radius/md": "8px",
+    "font-size/body-md": "16px",
+    "line-height/body-md": "24px"
+  }
+}

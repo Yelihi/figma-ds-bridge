@@ -1,0 +1,14 @@
+[skills]
+local_paths = [".agents/skills"]
+
+[design_system_migration]
+figma_mcp_variables = "design-system/tokens/figma/variables.raw.json"
+normalized_tokens = "design-system/tokens/normalized/tokens.json"
+tailwind_theme = "design-system/generated/tailwind-theme.css"
+tailwind_theme_css = "design-system/generated/tailwind-theme.css"
+cva_output_dir = "design-system/generated/cva"
+component_json_dir = "design-system/components"
+# Component output directory is resolved from components.json aliases.ui,
+# then design-system.config.json, then fallback components/ui.
+reports_dir = "design-system/reports"
+validation_command = "pnpm ds:validate"
